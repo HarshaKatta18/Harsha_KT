@@ -1,87 +1,70 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import Header from "./components/Header/Header";
-import SearchBar from "./components/SearchBar/SearchBar";
-import EmployeeList from "./components/EmployeeList/EmployeeList";
-import Loading from "./components/Loading/Loading";
-import NoData from "./components/NoData/NoData";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
+import Navbar from "./components/Navbar/Navbar";
+
+import Home from "./pages/Home/Home";
+import Employees from "./pages/Employees/Employees";
+import EmployeeDetails from "./pages/EmployeeDetails/EmployeeDetails";
 
 import employeesData from "./data/employees";
 
 function App() {
-  const [employees, setEmployees] = useState([]);
-  const [filteredEmployees, setFilteredEmployees] =
-    useState([]);
+  const [employees, setEmployees] =
+    useState(employeesData);
 
-  const [loading, setLoading] = useState(true);
+  const addEmployee = (employee) => {
+    setEmployees([
+      ...employees,
+      employee,
+    ]);
+  };
 
-  const [searching, setSearching] =
-    useState(false);
-
-  const [searchTerm, setSearchTerm] =
-    useState("");
-
-  // Initial Load
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setEmployees(employeesData);
-
-      setFilteredEmployees(employeesData);
-
-      setLoading(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Search With Random Delay
-  useEffect(() => {
-    if (loading) return;
-
-    setSearching(true);
-
-    const randomDelay =
-      Math.floor(Math.random() * 2000) + 1000;
-
-    const timer = setTimeout(() => {
-      const filtered =
-        employees.filter((employee) =>
-          employee.name
-            .toLowerCase()
-            .includes(
-              searchTerm.toLowerCase()
-            )
-        );
-
-      setFilteredEmployees(filtered);
-
-      setSearching(false);
-    }, randomDelay);
-
-    return () => clearTimeout(timer);
-  }, [searchTerm, employees, loading]);
+  const deleteEmployee = (id) => {
+    setEmployees(
+      employees.filter(
+        (employee) =>
+          employee.id !== id
+      )
+    );
+  };
 
   return (
-    <>
-      <Header />
+    <BrowserRouter>
+      <Navbar />
 
-      <SearchBar
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-      />
-
-      {loading ? (
-        <Loading />
-      ) : searching ? (
-        <h2>Filtering Employees...</h2>
-      ) : filteredEmployees.length > 0 ? (
-        <EmployeeList
-          employees={filteredEmployees}
+      <Routes>
+        <Route
+          path="/"
+          element={<Home />}
         />
-      ) : (
-        <NoData />
-      )}
-    </>
+
+        <Route
+          path="/employees"
+          element={
+            <Employees
+              employees={employees}
+              addEmployee={addEmployee}
+              deleteEmployee={deleteEmployee}
+            />
+          }
+        />
+
+        <Route
+          path="/employee/:id"
+          element={
+            <EmployeeDetails
+              employees={employees}
+            />
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
