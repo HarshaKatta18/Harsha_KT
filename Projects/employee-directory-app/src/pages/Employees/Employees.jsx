@@ -10,26 +10,20 @@ function Employees({
   employees,
   addEmployee,
   deleteEmployee,
+  updateEmployee,
+  editingEmployee,
+  editEmployee,
+  loading,
+  error,
 }) {
   const [filteredEmployees, setFilteredEmployees] =
     useState(employees);
-
-  const [loading, setLoading] =
-    useState(true);
 
   const [searching, setSearching] =
     useState(false);
 
   const [searchTerm, setSearchTerm] =
     useState("");
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (loading) return;
@@ -61,6 +55,18 @@ function Employees({
     loading,
   ]);
 
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (error) {
+    return (
+      <h2 className="loading">
+        {error}
+      </h2>
+    );
+  }
+
   return (
     <>
       <SearchBar
@@ -70,12 +76,12 @@ function Employees({
 
       <EmployeeForm
         addEmployee={addEmployee}
+        updateEmployee={updateEmployee}
+        editingEmployee={editingEmployee}
         employees={employees}
       />
 
-      {loading ? (
-        <Loading />
-      ) : searching ? (
+      {searching ? (
         <h2 className="loading">
           Filtering Employees...
         </h2>
@@ -83,6 +89,7 @@ function Employees({
         <EmployeeList
           employees={filteredEmployees}
           deleteEmployee={deleteEmployee}
+          editEmployee={editEmployee}
         />
       ) : (
         <NoData />

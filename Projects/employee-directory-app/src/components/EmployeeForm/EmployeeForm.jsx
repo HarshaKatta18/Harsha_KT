@@ -1,13 +1,39 @@
-import { useState } from "react";
+import {
+  useState,
+  useEffect,
+} from "react";
 
-function EmployeeForm({ addEmployee , employees }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("");
+function EmployeeForm({
+  addEmployee,
+  updateEmployee,
+  editingEmployee,
+  employees,
+}) {
+  const [name, setName] =
+    useState("");
+
+  const [email, setEmail] =
+    useState("");
+
+  const [role, setRole] =
+    useState("");
+
   const [department, setDepartment] =
     useState("");
 
-  const [error, setError] = useState("");
+  const [error, setError] =
+    useState("");
+
+  useEffect(() => {
+    if (editingEmployee) {
+      setName(editingEmployee.name);
+      setEmail(editingEmployee.email);
+      setRole(editingEmployee.role);
+      setDepartment(
+        editingEmployee.department
+      );
+    }
+  }, [editingEmployee]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -18,26 +44,40 @@ function EmployeeForm({ addEmployee , employees }) {
       !role.trim() ||
       !department.trim()
     ) {
-      setError("All fields are required");
+      setError(
+        "All fields are required"
+      );
       return;
     }
 
-    const nextId =
-  employees.length > 0
-    ? Math.max(
-        ...employees.map(
-          (employee) => employee.id
-        )
-      ) + 1
-    : 1;
+    if (editingEmployee) {
+      updateEmployee({
+        id: editingEmployee.id,
+        name,
+        email,
+        role,
+        department,
+      });
+    } else {
+      const nextId =
+        employees.length > 0
+          ? Math.max(
+              ...employees.map(
+                (employee) =>
+                  employee.id
+              )
+            ) + 1
+          : 1;
 
-addEmployee({
-  id: nextId,
-  name,
-  email,
-  role,
-  department,
-});
+      addEmployee({
+        id: nextId,
+        name,
+        email,
+        role,
+        department,
+      });
+    }
+
     setName("");
     setEmail("");
     setRole("");
@@ -47,7 +87,11 @@ addEmployee({
 
   return (
     <div className="form-container">
-      <h2>Add Employee</h2>
+      <h2>
+        {editingEmployee
+          ? "Edit Employee"
+          : "Add Employee"}
+      </h2>
 
       <form onSubmit={handleSubmit}>
         <input
@@ -55,7 +99,9 @@ addEmployee({
           placeholder="Enter Name"
           value={name}
           onChange={(event) =>
-            setName(event.target.value)
+            setName(
+              event.target.value
+            )
           }
         />
 
@@ -64,7 +110,9 @@ addEmployee({
           placeholder="Enter Email"
           value={email}
           onChange={(event) =>
-            setEmail(event.target.value)
+            setEmail(
+              event.target.value
+            )
           }
         />
 
@@ -73,7 +121,9 @@ addEmployee({
           placeholder="Enter Role"
           value={role}
           onChange={(event) =>
-            setRole(event.target.value)
+            setRole(
+              event.target.value
+            )
           }
         />
 
@@ -82,7 +132,9 @@ addEmployee({
           placeholder="Department"
           value={department}
           onChange={(event) =>
-            setDepartment(event.target.value)
+            setDepartment(
+              event.target.value
+            )
           }
         />
 
@@ -93,7 +145,9 @@ addEmployee({
         )}
 
         <button type="submit">
-          Add Employee
+          {editingEmployee
+            ? "Update Employee"
+            : "Add Employee"}
         </button>
       </form>
     </div>

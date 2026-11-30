@@ -206,6 +206,20 @@ body {
 .delete-btn:hover {
   background: #991b1b;
 }
+.edit-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  margin-left: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  background-color: #242730;
+}
 
 /* ======================
    Messages

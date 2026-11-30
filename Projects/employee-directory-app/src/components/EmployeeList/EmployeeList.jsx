@@ -3,6 +3,7 @@ import EmployeeCard from "../EmployeeCard/EmployeeCard";
 function EmployeeList({
   employees,
   deleteEmployee,
+  editEmployee,
 }) {
   return (
     <div className="employee-grid">
@@ -15,6 +16,7 @@ function EmployeeList({
           role={employee.role}
           department={employee.department}
           deleteEmployee={deleteEmployee}
+          editEmployee={editEmployee}
         />
       ))}
     </div>

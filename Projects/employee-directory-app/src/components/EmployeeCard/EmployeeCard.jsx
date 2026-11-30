@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+
 function EmployeeCard({
   id,
   name,
@@ -6,17 +7,18 @@ function EmployeeCard({
   role,
   department,
   deleteEmployee,
+  editEmployee,
 }) {
   return (
     <div className="employee-card">
       <h3>
-  <Link
-    className="employee-link"
-    to={`/employee/${id}`}
-  >
-    {name}
-  </Link>
-</h3>
+        <Link
+          className="employee-link"
+          to={`/employee/${id}`}
+        >
+          {name}
+        </Link>
+      </h3>
 
       <p>
         <strong>Email:</strong> {email}
@@ -38,6 +40,15 @@ function EmployeeCard({
         }
       >
         Delete
+      </button>
+
+      <button
+        className="edit-btn"
+        onClick={() =>
+          editEmployee(id)
+        }
+      >
+        Edit
       </button>
     </div>
   );
