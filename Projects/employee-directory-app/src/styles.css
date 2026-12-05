@@ -427,3 +427,70 @@ body {
 
   margin-bottom: 15px;
 }
+
+.light {
+  background-color: #f5f6fa;
+  color: #222;
+  min-height: 100vh;
+}
+
+.dark {
+  background-color: #121212;
+  color: white;
+  min-height: 100vh;
+}
+.dark .employee-card {
+  background-color: #1e1e1e;
+  color: white;
+}
+
+.dark .employee-card p {
+  color: white;
+}
+
+.dark .employee-card strong {
+  color: #60a5fa;
+}
+.dark .form-container {
+  background-color: #1e1e1e;
+  color: white;
+}
+
+.dark .form-container h2 {
+  color: white;
+}
+.dark input {
+  background-color: #2a2a2a;
+  color: white;
+  border: 1px solid #4b5563;
+}
+
+.dark input::placeholder {
+  color: #d1d5db;
+}
+.dark .search-input {
+  background-color: #2a2a2a;
+  color: white;
+}
+.error-boundary {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.error-boundary h1 {
+  color: #dc2626;
+  margin-bottom: 20px;
+}
+
+.error-boundary p {
+  margin-bottom: 20px;
+}
+
+.error-boundary button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}

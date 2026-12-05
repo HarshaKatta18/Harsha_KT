@@ -1,14 +1,20 @@
 import { useParams } from "react-router-dom";
 
-function EmployeeDetails({
-  employees,
-}) {
+import {
+  useEmployeeContext,
+} from "../../context/EmployeeContext";
+
+function EmployeeDetails() {
+  const { employees } =
+    useEmployeeContext();
+
   const { id } = useParams();
 
-  const employee = employees.find(
-    (employee) =>
-      employee.id === Number(id)
-  );
+  const employee =
+    employees.find(
+      (employee) =>
+        employee.id === Number(id)
+    );
 
   if (!employee) {
     return (
@@ -34,7 +40,9 @@ function EmployeeDetails({
         </p>
 
         <p>
-          <strong>Department:</strong>{" "}
+          <strong>
+            Department:
+          </strong>{" "}
           {employee.department}
         </p>
       </div>

@@ -1,5 +1,13 @@
+import {
+  useFetch,
+} from "./hooks/useFetch";
+import {
+  useEmployeeContext,
+} from "./context/EmployeeContext";
 import { useEffect, useState } from "react";
-
+import {
+  useThemeContext,
+} from "./context/ThemeContext";
 import {
   BrowserRouter,
   Routes,
@@ -20,57 +28,39 @@ import {
 } from "./services/employeeService";
 
 function App() {
-  const [employees, setEmployees] =
-    useState([]);
+  const { theme } =
+  useThemeContext();
+const {
+  employees,
+  dispatch,
 
-  const [loading, setLoading] =
-    useState(true);
+  editingEmployee,
+  setEditingEmployee,
+} = useEmployeeContext();
+const {
+  data,
+  loading,
+  error,
+} = useFetch();
 
-  const [error, setError] =
-    useState("");
 
-  const [
-    editingEmployee,
-    setEditingEmployee,
-  ] = useState(null);
 
-  useEffect(() => {
-    loadEmployees();
-  }, []);
+useEffect(() => {
+  if (
+    data &&
+    data.length > 0
+  ) {
+    dispatch({
+      type:
+        "SET_EMPLOYEES",
 
-  const loadEmployees = async () => {
-    try {
-      setLoading(true);
-
-      const response =
-        await getEmployees();
-
-      const transformedData =
-        response.data.map(
-          (employee) => ({
-            id: employee.id,
-            name: employee.name,
-            email: employee.email,
-            role: "Software Engineer",
-            department: "Development",
-          })
-        );
-
-      setEmployees(
-        transformedData
-      );
-
-      setError("");
-    } catch (error) {
-      console.error(error);
-
-      setError(
-        "Failed to load employees"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+      payload: data,
+    });
+  }
+}, [
+  data,
+  dispatch,
+]);
 
   const addEmployee = async (
     employee
@@ -94,10 +84,10 @@ function App() {
             : 1,
       };
 
-      setEmployees([
-        ...employees,
-        newEmployee,
-      ]);
+      dispatch({
+  type: "ADD_EMPLOYEE",
+  payload: newEmployee,
+});
     } catch (error) {
       console.error(error);
     }
@@ -108,12 +98,12 @@ function App() {
       try {
         await deleteEmployeeApi(id);
 
-        setEmployees(
-          employees.filter(
-            (employee) =>
-              employee.id !== id
-          )
-        );
+        dispatch({
+  type:
+    "DELETE_EMPLOYEE",
+
+  payload: id,
+});
       } catch (error) {
         console.error(error);
       }
@@ -139,15 +129,14 @@ function App() {
           updatedEmployee
         );
 
-        setEmployees(
-          employees.map(
-            (employee) =>
-              employee.id ===
-              updatedEmployee.id
-                ? updatedEmployee
-                : employee
-          )
-        );
+        dispatch({
+  type:
+    "UPDATE_EMPLOYEE",
+
+  payload:
+    updatedEmployee,
+});
+
 
         setEditingEmployee(null);
       } catch (error) {
@@ -156,6 +145,7 @@ function App() {
     };
 
   return (
+    <div className={theme}>
     <BrowserRouter>
       <Navbar />
 
@@ -169,20 +159,6 @@ function App() {
           path="/employees"
           element={
             <Employees
-              employees={employees}
-              addEmployee={addEmployee}
-              deleteEmployee={
-                deleteEmployee
-              }
-              editEmployee={
-                editEmployee
-              }
-              updateEmployee={
-                updateEmployee
-              }
-              editingEmployee={
-                editingEmployee
-              }
               loading={loading}
               error={error}
             />
@@ -192,13 +168,12 @@ function App() {
         <Route
           path="/employee/:id"
           element={
-            <EmployeeDetails
-              employees={employees}
-            />
+            <EmployeeDetails/>
           }
         />
       </Routes>
     </BrowserRouter>
+    </div>
   );
 }
 

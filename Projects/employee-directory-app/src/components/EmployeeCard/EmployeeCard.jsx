@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import React from "react";  
 function EmployeeCard({
   id,
   name,
@@ -9,6 +9,16 @@ function EmployeeCard({
   deleteEmployee,
   editEmployee,
 }) {
+  //if want to test error boundary, uncomment the below code
+//   if (name === "Leanne Graham") {
+//   throw new Error(
+//     "Testing Error Boundary"
+//   );
+// }
+  console.log(
+  "EmployeeCard Rendered",
+  name
+);
   return (
     <div className="employee-card">
       <h3>
@@ -54,4 +64,4 @@ function EmployeeCard({
   );
 }
 
-export default EmployeeCard;
+export default React.memo(EmployeeCard);

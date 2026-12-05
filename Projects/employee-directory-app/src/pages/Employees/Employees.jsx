@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
+
+import {
+  useEmployeeContext,
+} from "../../context/EmployeeContext";
 
 import SearchBar from "../../components/SearchBar/SearchBar";
 import EmployeeForm from "../../components/EmployeeForm/EmployeeForm";
@@ -7,53 +11,37 @@ import Loading from "../../components/Loading/Loading";
 import NoData from "../../components/NoData/NoData";
 
 function Employees({
-  employees,
-  addEmployee,
-  deleteEmployee,
-  updateEmployee,
-  editingEmployee,
-  editEmployee,
   loading,
   error,
 }) {
-  const [filteredEmployees, setFilteredEmployees] =
-    useState(employees);
+  const {
+    employees,
 
-  const [searching, setSearching] =
-    useState(false);
+    addEmployee,
+    deleteEmployee,
+    updateEmployee,
+
+    editingEmployee,
+    editEmployee,
+  } = useEmployeeContext();
 
   const [searchTerm, setSearchTerm] =
     useState("");
 
-  useEffect(() => {
-    if (loading) return;
-
-    setSearching(true);
-
-    const randomDelay =
-      Math.floor(Math.random() * 2000) + 1000;
-
-    const timer = setTimeout(() => {
-      const filtered =
-        employees.filter((employee) =>
+  const filteredEmployees =
+    useMemo(() => {
+      return employees.filter(
+        (employee) =>
           employee.name
             .toLowerCase()
             .includes(
               searchTerm.toLowerCase()
             )
-        );
-
-      setFilteredEmployees(filtered);
-
-      setSearching(false);
-    }, randomDelay);
-
-    return () => clearTimeout(timer);
-  }, [
-    searchTerm,
-    employees,
-    loading,
-  ]);
+      );
+    }, [
+      employees,
+      searchTerm,
+    ]);
 
   if (loading) {
     return <Loading />;
@@ -81,11 +69,8 @@ function Employees({
         employees={employees}
       />
 
-      {searching ? (
-        <h2 className="loading">
-          Filtering Employees...
-        </h2>
-      ) : filteredEmployees.length > 0 ? (
+      {filteredEmployees.length >
+      0 ? (
         <EmployeeList
           employees={filteredEmployees}
           deleteEmployee={deleteEmployee}
