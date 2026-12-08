@@ -30,8 +30,10 @@ export const useFetch = () => {
             response.data.map(
               (employee) => ({
                 id: employee.id,
-                name: employee.name,
-                email: employee.email,
+                name:
+                  employee.name,
+                email:
+                  employee.email,
                 role:
                   "Software Engineer",
                 department:

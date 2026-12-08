@@ -1,9 +1,14 @@
-function Loading() {
+function NoData() {
   return (
-    <h2 className="loading">
-      Loading Employees...
-    </h2>
+    <div className="loading">
+      <h2>No Employees Found</h2>
+
+      <p>
+        Try changing your search,
+        filter, or sorting criteria.
+      </p>
+    </div>
   );
 }
 
-export default Loading;
+export default NoData;

@@ -1,3 +1,7 @@
+import Button from
+"../common/Button/Button";
+import Input from
+"../common/Input/Input";
 import {
   useState,
   useEffect,
@@ -18,41 +22,102 @@ function EmployeeForm({
   const [role, setRole] =
     useState("");
 
-  const [department, setDepartment] =
-    useState("");
+  const [
+    department,
+    setDepartment,
+  ] = useState("");
 
-  const [error, setError] =
-    useState("");
+  const [errors, setErrors] =
+    useState({});
 
   useEffect(() => {
     if (editingEmployee) {
-      setName(editingEmployee.name);
-      setEmail(editingEmployee.email);
-      setRole(editingEmployee.role);
+      setName(
+        editingEmployee.name
+      );
+
+      setEmail(
+        editingEmployee.email
+      );
+
+      setRole(
+        editingEmployee.role
+      );
+
       setDepartment(
         editingEmployee.department
       );
     }
   }, [editingEmployee]);
 
-  const handleSubmit = (event) => {
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!name.trim()) {
+      newErrors.name =
+        "Name is required";
+    } else if (
+      name.trim().length < 3
+    ) {
+      newErrors.name =
+        "Name must contain at least 3 characters";
+    } else if (
+      !/^[A-Za-z ]+$/.test(
+        name
+      )
+    ) {
+      newErrors.name =
+        "Name should contain only letters";
+    }
+
+    if (!email.trim()) {
+      newErrors.email =
+        "Email is required";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+        email
+      )
+    ) {
+      newErrors.email =
+        "Invalid email format";
+    }
+
+    if (!role.trim()) {
+      newErrors.role =
+        "Role is required";
+    }
+
+    if (!department.trim()) {
+      newErrors.department =
+        "Department is required";
+    }
+
+    setErrors(newErrors);
+
+    return (
+      Object.keys(
+        newErrors
+      ).length === 0
+    );
+  };
+
+  const handleSubmit = (
+    event
+  ) => {
     event.preventDefault();
 
     if (
-      !name.trim() ||
-      !email.trim() ||
-      !role.trim() ||
-      !department.trim()
+      !validateForm()
     ) {
-      setError(
-        "All fields are required"
-      );
       return;
     }
 
-    if (editingEmployee) {
+    if (
+      editingEmployee
+    ) {
       updateEmployee({
-        id: editingEmployee.id,
+        id:
+          editingEmployee.id,
         name,
         email,
         role,
@@ -63,7 +128,9 @@ function EmployeeForm({
         employees.length > 0
           ? Math.max(
               ...employees.map(
-                (employee) =>
+                (
+                  employee
+                ) =>
                   employee.id
               )
             ) + 1
@@ -82,7 +149,8 @@ function EmployeeForm({
     setEmail("");
     setRole("");
     setDepartment("");
-    setError("");
+
+    setErrors({});
   };
 
   return (
@@ -93,62 +161,113 @@ function EmployeeForm({
           : "Add Employee"}
       </h2>
 
-      <form onSubmit={handleSubmit}>
-        <input
+      <form
+        onSubmit={
+          handleSubmit
+        }
+      >
+        <Input
           type="text"
           placeholder="Enter Name"
           value={name}
-          onChange={(event) =>
+          onChange={(
+            event
+          ) =>
             setName(
-              event.target.value
+              event.target
+                .value
             )
           }
         />
 
-        <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(event) =>
-            setEmail(
-              event.target.value
-            )
-          }
-        />
-
-        <input
-          type="text"
-          placeholder="Enter Role"
-          value={role}
-          onChange={(event) =>
-            setRole(
-              event.target.value
-            )
-          }
-        />
-
-        <input
-          type="text"
-          placeholder="Department"
-          value={department}
-          onChange={(event) =>
-            setDepartment(
-              event.target.value
-            )
-          }
-        />
-
-        {error && (
+        {errors.name && (
           <p className="error">
-            {error}
+            {errors.name}
           </p>
         )}
 
-        <button type="submit">
-          {editingEmployee
-            ? "Update Employee"
-            : "Add Employee"}
-        </button>
+        <Input
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(
+            event
+          ) =>
+            setEmail(
+              event.target
+                .value
+            )
+          }
+        />
+
+        {errors.email && (
+          <p className="error">
+            {errors.email}
+          </p>
+        )}
+
+        <Input
+          type="text"
+          placeholder="Enter Role"
+          value={role}
+          onChange={(
+            event
+          ) =>
+            setRole(
+              event.target
+                .value
+            )
+          }
+        />
+
+        {errors.role && (
+          <p className="error">
+            {errors.role}
+          </p>
+        )}
+
+        <select
+  value={department}
+  onChange={(event) =>
+    setDepartment(
+      event.target.value
+    )
+  }
+>
+  <option value="">
+    Select Department
+  </option>
+
+  <option value="Development">
+    Development
+  </option>
+
+  <option value="Testing">
+    Testing
+  </option>
+
+  <option value="Management">
+    Management
+  </option>
+
+  <option value="HR">
+    HR
+  </option>
+</select>
+
+        {errors.department && (
+          <p className="error">
+            {errors.department}
+          </p>
+        )}
+
+       <Button
+  type="submit"
+>
+  {editingEmployee
+    ? "Update Employee"
+    : "Add Employee"}
+</Button>
       </form>
     </div>
   );

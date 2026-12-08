@@ -1,3 +1,4 @@
+import Input from "../common/Input/Input";
 function SearchBar({
   searchTerm,
   setSearchTerm,

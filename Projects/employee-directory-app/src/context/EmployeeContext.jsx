@@ -4,6 +4,7 @@ import {
   useReducer,
   useState,
   useCallback,
+  useEffect,
 } from "react";
 
 import {
@@ -25,13 +26,26 @@ export const EmployeeProvider = ({
   const [employees, dispatch] =
     useReducer(
       employeeReducer,
-      []
+      JSON.parse(
+        localStorage.getItem(
+          "employees"
+        )
+      ) || []
     );
 
   const [
     editingEmployee,
     setEditingEmployee,
   ] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "employees",
+      JSON.stringify(
+        employees
+      )
+    );
+  }, [employees]);
 
   const addEmployee =
     useCallback(
@@ -46,7 +60,8 @@ export const EmployeeProvider = ({
             ...response.data,
 
             id:
-              employees.length > 0
+              employees.length >
+              0
                 ? Math.max(
                     ...employees.map(
                       (
@@ -61,7 +76,6 @@ export const EmployeeProvider = ({
           dispatch({
             type:
               "ADD_EMPLOYEE",
-
             payload:
               newEmployee,
           });
@@ -83,7 +97,6 @@ export const EmployeeProvider = ({
           dispatch({
             type:
               "DELETE_EMPLOYEE",
-
             payload: id,
           });
         } catch (error) {
@@ -123,7 +136,6 @@ export const EmployeeProvider = ({
           dispatch({
             type:
               "UPDATE_EMPLOYEE",
-
             payload:
               updatedEmployee,
           });
@@ -143,10 +155,8 @@ export const EmployeeProvider = ({
       value={{
         employees,
         dispatch,
-
         editingEmployee,
         setEditingEmployee,
-
         addEmployee,
         deleteEmployee,
         editEmployee,
